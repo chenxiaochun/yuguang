@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#100e0e">
+  <title>余光 · 生命星图</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><span class="sigil" aria-hidden="true">✳</span><span>余光 <small>AFTERGLOW</small></span></div>
+      <div class="header-right"><span class="edition">私人时间观测站 <span aria-hidden="true">/</span> 001</span><button class="outline" type="button" id="open-settings">设置 <span aria-hidden="true">↗</span></button></div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <section class="intro" aria-labelledby="title">
+          <p class="eyebrow"><i aria-hidden="true"></i> MEMENTO VIVERE <span>/</span> 记得活着</p>
+          <h1 id="title">生命有尽<span>此刻无穷<sup aria-hidden="true">✳</sup></span></h1>
+          <p class="manifesto">你不能把时间留下。<br>但你可以决定，把它用在什么上。</p>
+
+          <section class="clock" aria-labelledby="clock-title">
+            <div class="clock-meta"><h2 id="clock-title">距离目标生日</h2><span id="clock-state">演示数据</span></div>
+            <div class="digits" role="timer">
+              <div class="digit"><span id="days">—</span><span>天</span></div>
+              <div class="digit"><span id="hours">—</span><span>时</span></div>
+              <div class="digit"><span id="minutes">—</span><span>分</span></div>
+              <div class="digit"><span id="seconds">—</span><span>秒</span></div>
+            </div>
+            <p id="target-date">示例 · 80 岁生日</p>
+          </section>
+
+          <button type="button" class="primary" id="start"><span>生成我的星图</span><span aria-hidden="true">↗</span></button>
+        </section>
+
+        <figure class="atlas" id="atlas" aria-labelledby="atlas-title">
+          <figcaption class="atlas-head"><h2 id="atlas-title">生命星图 <small>/ LIFE ATLAS</small></h2><span>FIG. 01</span></figcaption>
+          <div class="sky" id="sky">
+            <svg id="map" viewBox="0 0 640 500" aria-hidden="true">
+              <defs>
+                <radialGradient id="atmosphere" cx="45%" cy="52%" r="55%"><stop stop-color="#351d16"/><stop offset=".64" stop-color="#201410"/><stop offset="1" stop-color="#100e0e" stop-opacity="0"/></radialGradient>
+                <radialGradient id="glow"><stop stop-color="#ffac70" stop-opacity=".62"/><stop offset="1" stop-color="#e47746" stop-opacity="0"/></radialGradient>
+                <linearGradient id="rim" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b67151" stop-opacity=".72"/><stop offset=".55" stop-color="#765045" stop-opacity=".45"/><stop offset="1" stop-color="#100e0e" stop-opacity=".2"/></linearGradient>
+              </defs>
+              <g id="cosmos">
+                <ellipse cx="320" cy="250" rx="255" ry="236" fill="url(#atmosphere)"/>
+                <circle cx="320" cy="250" r="225" class="rim"/>
+                <circle cx="320" cy="250" r="241" class="outer-rim"/>
+                <ellipse cx="320" cy="250" rx="305" ry="78" transform="rotate(-23 320 250)" class="orbit"/>
+                <ellipse cx="320" cy="250" rx="297" ry="64" transform="rotate(23 320 250)" class="orbit orbit-dim"/>
+                <path d="M320 1v16m0 466v16M70 250h16m468 0h16" class="ticks"/>
+                <g id="dust"></g>
+              </g>
+              <path id="trail"/>
+              <g id="marks"></g>
+              <g id="now-point" visibility="hidden">
+                <circle r="28" fill="url(#glow)"/>
+                <circle r="11" class="heartbeat"/>
+                <path d="M-15 0h6m18 0h6M0-15v6m0 18v6" class="cross"/>
+                <circle r="4" class="spark"/>
+              </g>
+              <circle id="selection" r="7" visibility="hidden"/>
+              <circle id="burst" r="17" visibility="hidden"/>
+            </svg>
+            <div class="sky-caption" aria-hidden="true"><span>01 光点 = 01 月</span><span>由内向外 · 从出生起</span></div>
+          </div>
+          <div class="atlas-info">
+            <div><div class="legend" aria-label="图例"><span><i class="past-key"></i>已度过</span><span><i class="now-key"></i>此刻</span><span><i class="future-key"></i>尚未到来</span></div>
+            <p id="point-readout">移动指针或点触星图，查看某个月。</p></div>
+            <button type="button" class="outline" id="dive" aria-haspopup="dialog"><span aria-hidden="true">✦</span> 坠入此刻 <span aria-hidden="true">↘</span></button>
+          </div>
+          <details class="explore">
+            <summary>按月份探索</summary>
+            <div class="explore-controls"><label for="month-index">选择星图月份</label><input id="month-index" type="range" min="1" max="960" value="1" aria-describedby="point-readout"><button type="button" class="text-button" id="jump-now">回到此刻 ↺</button></div>
+          </details>
+        </figure>
+      </div>
+
+      <section class="intention" aria-labelledby="intention-title">
+        <span class="intention-mark" aria-hidden="true">✴</span>
+        <div class="intention-copy"><p class="kicker" id="intention-date">FIELD NOTE / 01</p><h2 id="intention-title">今天，你想把时间用在哪？</h2><p id="intention-text" hidden></p></div>
+        <button type="button" class="outline" id="open-note">写下这一刻 <span aria-hidden="true">✎</span></button>
+      </section>
+    </main>
+
+    <footer><span>余光 / 记得活着。</span><span>目标年龄由你设定，不是寿命预测。数据只保存在此浏览器。</span></footer>
+  </div>
+  <p class="toast" id="notice" role="status"></p>
+
+  <dialog id="today-dialog" aria-labelledby="today-title">
+    <div class="today-surface">
+      <header class="today-header">
+        <button class="outline" type="button" id="leave-today" autofocus><span aria-hidden="true">↖</span> 返回生命星图</button>
+        <div class="today-countdown"><span id="today-count-label">距目标生日</span><span id="today-count" role="timer">—</span></div>
+      </header>
+      <section class="today-body">
+        <p class="kicker">02 / THE PRESENT <span id="today-date"></span></p>
+        <h2 id="today-title">这一小时，<br>你想给谁，或给什么？</h2>
+        <figure class="day-orbit" aria-label="今日 24 小时刻度">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <circle cx="150" cy="150" r="117" class="day-edge"/>
+            <circle cx="150" cy="150" r="101" class="day-track"/>
+            <circle cx="150" cy="150" r="101" class="day-elapsed" id="day-elapsed" pathLength="100" transform="rotate(-90 150 150)"/>
+            <g id="day-ticks"></g>
+            <g class="day-labels" text-anchor="middle"><text x="150" y="24">00</text><text x="283" y="153">06</text><text x="150" y="283">12</text><text x="17" y="153">18</text></g>
+            <circle id="day-star" r="4"/>
+          </svg>
+          <figcaption><span>现在 · 本地时间</span><time id="day-time">—</time><span>今天的 24 小时</span></figcaption>
+        </figure>
+        <p id="today-note" role="status" hidden></p>
+        <button type="button" class="primary" id="today-write"><span>写下这一小时</span><span aria-hidden="true">✎</span></button>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head"><p class="kicker">01 / ORIGIN</p><button type="button" class="close" data-close aria-label="关闭">×</button></div>
+    <h2 id="settings-title">给时间一个起点。</h2>
+    <p>从出生那天起，每个月都是一颗星。</p>
+    <form id="settings-form">
+      <div class="fields"><label for="birthday">出生日期<input type="date" id="birthday" min="0001-01-01" required autofocus></label><label for="target-age">目标年龄（岁）<input type="number" id="target-age" min="1" max="150" step="1" value="80" required></label></div>
+      <button type="submit" class="primary wide">点亮我的星图 <span aria-hidden="true">↗</span></button>
+    </form>
+    <div class="dialog-footer"><span>仅本地保存 · 不上传</span><button type="button" class="text-button" id="clear" hidden>清除出生设定</button></div>
+  </dialog>
+
+  <dialog id="note-dialog" aria-labelledby="note-title">
+    <div class="dialog-head"><p class="kicker">02 / THE PRESENT</p><button type="button" class="close" data-close aria-label="关闭">×</button></div>
+    <h2 id="note-title">写下这一刻。</h2>
+    <p>不必做什么大事。给谁打个电话，或只是出门看一会儿天。</p>
+    <form id="note-form">
+      <label for="note">今天，我想……<textarea id="note" maxlength="100" rows="3" placeholder="比如：给一个很久没联系的人打电话。" required autofocus></textarea></label>
+      <button type="submit" class="primary wide">把这一刻点亮 <span aria-hidden="true">✦</span></button>
+    </form>
+    <div class="dialog-footer"><span>只保留最近一条 · 仅存于本地</span><button type="button" class="text-button" id="clear-note" hidden>删除留言</button></div>
+  </dialog>
+</body>
+</html>
